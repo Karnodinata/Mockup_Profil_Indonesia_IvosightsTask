@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=151126">
+<link rel="stylesheet" href="assets/css/styles.css?v=151126b">
 <style>
   :root{
     --ink: var(--cream-100, #f1f5f9);
@@ -19,11 +19,10 @@
     --panel-2: var(--cream-50, #f8fafc);
     --line: var(--line-strong, rgba(148, 163, 184, 0.40));
     --line-soft: var(--line, rgba(148, 163, 184, 0.22));
-    --teal: var(--merah, #0d9488);
+    --teal: var(--merah, #0f766e);
     --sand: var(--tan, #d97706);
-    --violet: #5B6EE0;
     --coral: #ef4444;
-    --rose: var(--merah, #0d9488);
+    --rose: var(--merah, #0f766e);
     --sky: var(--sky, #2E9BD6);
     --text: var(--text-hi, #0f172a);
     --muted: var(--text-mid, #475569);
@@ -96,7 +95,7 @@
 
   .picker-trigger{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.05);transition:.16s}
   .picker-trigger:hover{border-color:var(--teal);color:var(--teal)}
-  .picker-trigger .kbd{font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:4px;color:var(--muted-2)}
+  .picker-trigger .kbd{font-family:var(--mono);font-size:11px;background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:4px;color:var(--muted-2)}
   .picker-dropdown{position:absolute;top:calc(100% + 6px);right:0;width:360px;max-width:92vw;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.12);z-index:1200;overflow:hidden;display:flex;flex-direction:column}
   .picker-search-bar{padding:10px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:8px}
   .picker-search-bar input{flex:1;border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;color:var(--text)}
@@ -148,7 +147,7 @@
   .swatch{width:10px;height:10px;border-radius:2px;flex:none}
   .topo-name{flex:1}
   .topo-val{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);min-width:52px;text-align:right}
-  .total-chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted-2)}
+  .total-chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted-2)}
 
   /* kompas & batas */
   .compass-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
@@ -162,7 +161,7 @@
   .batas-all{margin-top:14px;border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:7px}
   .batas-row{display:flex;gap:10px;font-size:11.5px;color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:6px;transition:all .18s ease;border-left:3px solid transparent}
   .batas-row:hover, .batas-row.active{background:#DCE6F0;color:var(--text);border-left-color:var(--teal);font-weight:600;transform:translateX(2px)}
-  .batas-row b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted-2);min-width:56px;text-transform:uppercase}
+  .batas-row b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted-2);min-width:56px;text-transform:uppercase}
 
   /* map container */
   .map-card-wrap{position:relative;margin-top:14px;border-radius:8px;overflow:hidden;border:1px solid #334155}
@@ -170,14 +169,14 @@
   .map-message{position:absolute;top:14px;right:14px;left:auto;z-index:999;background:rgba(15,23,42,0.88);color:#2dd4bf;border:1px solid rgba(45,212,191,0.3);padding:6px 14px;border-radius:99px;font-family:var(--mono);font-size:11px;font-weight:600;backdrop-filter:blur(8px);display:none}
 
   /* elevasi & hujan */
-  .elev-note{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted-2);margin-top:6px}
+  .elev-note{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted-2);margin-top:6px}
   .bar-hover{cursor:pointer;transition:fill .15s}
   .m-lbl{font-family:var(--mono);font-size:9px;fill:#8398AC}
   .grid-l{stroke:#DCE6F0}
   .axis-n{font-family:var(--mono);font-size:9px;fill:#9BB0C4;font-variant-numeric:tabular-nums}
 
-  .src{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted-2);margin-top:12px;border-top:1px solid var(--line-soft);padding-top:9px;line-height:1.7}
-  .flag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:1px 6px;border-radius:3px;vertical-align:1px;margin-left:6px}
+  .src{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted-2);margin-top:12px;border-top:1px solid var(--line-soft);padding-top:9px;line-height:1.7}
+  .flag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:1px 6px;border-radius:3px;vertical-align:1px;margin-left:6px}
   .flag.ok{color:var(--teal);border:1px solid #12B8A655;background:#12B8A614}
   .flag.est{color:var(--sand);border:1px solid #E8A93C55;background:#E8A93C18}
 
@@ -235,7 +234,7 @@
   .admin-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
   .admin-cell{background:var(--panel);padding:15px 16px;position:relative;overflow:hidden}
   .admin-cell .a-num{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--teal)}
-  .admin-cell .a-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2);margin-top:4px}
+  .admin-cell .a-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2);margin-top:4px}
   .admin-cell .a-sub{font-size:11px;color:var(--muted);margin-top:2px}
   .admin-cell .a-ghost{position:absolute;right:-6px;bottom:-18px;font-family:var(--mono);font-size:78px;font-weight:700;color:#EAF1F8;pointer-events:none;line-height:1}
 
@@ -256,7 +255,7 @@
   .tree-row.lvl1 .t-name b{font-family:var(--mono);color:var(--teal);margin-right:7px;font-size:11px}
   .tree-row.lvl2{padding-left:20px}
   .tree-row.lvl2 .t-name{font-size:12px;color:var(--muted)}
-  .tree-row.lvl2 .t-name b{font-family:var(--mono);color:var(--muted-2);margin-right:7px;font-size:10px}
+  .tree-row.lvl2 .t-name b{font-family:var(--mono);color:var(--muted-2);margin-right:7px;font-size:11px}
   .t-right{display:flex;align-items:center;gap:10px;justify-content:flex-end}
   .t-amt{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
 
@@ -288,13 +287,13 @@
 
   /* miskin & gini */
   .miskin-hero{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel-2);margin-bottom:12px}
-  .miskin-hero .mh-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2)}
+  .miskin-hero .mh-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2)}
   .miskin-hero .mh-num{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--sand);margin-top:4px;font-variant-numeric:tabular-nums}
   .miskin-hero .mh-sub{font-size:12px;color:var(--muted);margin-top:3px}
   .miskin-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .miskin-card{border:1px solid var(--line);border-radius:6px;padding:11px 13px}
   .miskin-card .mc-num{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-  .miskin-card .mc-lbl{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .miskin-card .mc-lbl{font-size:11px;color:var(--muted);margin-top:2px}
 
   /* konsumsi & pertanian grid */
   .grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0 4px}
@@ -315,7 +314,7 @@
   .grp-card .gc-sub-block{border-top:1px dashed var(--line);padding-top:7px;margin-top:7px}
   .grp-card .gc-sub-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--text);margin-bottom:3px}
   .grp-card .gc-sub-vol{font-family:var(--mono);font-size:11px;font-weight:700}
-  .grp-card .gc-sub-vol small{font-size:9.5px;font-weight:500;color:var(--muted)}
+  .grp-card .gc-sub-vol small{font-size:11px;font-weight:500;color:var(--muted)}
 
   /* deck investasi */
   .inv-hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#0FB5A0 0%,#0E9E9A 55%,#2E9BD6 130%);border-radius:12px;padding:24px 26px;margin-bottom:16px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.12)}
@@ -330,7 +329,7 @@
   /* podes */
   .podes-table-wrap{margin-top:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-height:520px;overflow-y:auto}
   .podes-table{width:100%;border-collapse:collapse;font-size:12px}
-  .podes-table thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);z-index:1}
+  .podes-table thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);z-index:1}
   .podes-table td{padding:8px 12px;border-bottom:1px solid var(--line-soft)}
 
   /* border list */
@@ -339,11 +338,11 @@
   .border-chip:hover{border-color:var(--teal);background:var(--hover);transform:translateX(2px)}
   .border-chip.active{border-color:var(--sand);background:#FFFBF3;box-shadow:0 0 0 1px var(--sand)}
   .border-chip .bc-name{font-size:13px;font-weight:600;color:var(--text)}
-  .border-chip .bc-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;padding:3px 8px;border-radius:4px;font-weight:600}
-  .border-chip .bc-badge.enclave{background:#FDF3E5;color:#D9962B;border:1px solid #F5DCA8}
-  .border-chip .bc-badge.kota{background:#EBF5FF;color:#2E9BD6;border:1px solid #BEE0F7}
-  .border-chip .bc-badge.kabupaten{background:#EAF6F4;color:#0FB5A0;border:1px solid #B2E5DF}
-  .border-chip .bc-badge.water{background:#F0EFFC;color:#5B6EE0;border:1px solid #CFCAF5}
+  .border-chip .bc-badge{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:3px 8px;border-radius:4px;font-weight:600}
+  .border-chip .bc-badge.enclave{background:#FDF3E5;color:#b45309;border:1px solid #F5DCA8}
+  .border-chip .bc-badge.kota{background:#EBF5FF;color:#0369a1;border:1px solid #BEE0F7}
+  .border-chip .bc-badge.kabupaten{background:#EAF6F4;color:#0f766e;border:1px solid #B2E5DF}
+  .border-chip .bc-badge.water{background:#EFF6FF;color:#1d4ed8;border:1px solid #BFDBFE}
 
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(14px);opacity:0;background:#FFFFFF;border:1px solid var(--teal);color:var(--teal);font-family:var(--mono);font-size:11.5px;padding:9px 16px;border-radius:5px;transition:.22s;pointer-events:none;z-index:9999}
   /* modal dialog detail komoditas pertanian */
@@ -354,7 +353,7 @@
   .tani-modal-header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--panel)}
   .tani-modal-body{padding:0;overflow-y:auto;max-height:calc(86vh - 125px)}
   .tani-table{width:100%;border-collapse:collapse;font-size:12.5px}
-  .tani-table thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);padding:10px 14px;border-bottom:1px solid var(--line);z-index:2}
+  .tani-table thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);padding:10px 14px;border-bottom:1px solid var(--line);z-index:2}
   .tani-table td{padding:9px 14px;border-bottom:1px solid var(--line-soft)}
   .tani-table tbody tr:hover{background:var(--hover)}
   .btn-see-all{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:8px 12px;font-size:11px;font-family:var(--mono);font-weight:600;color:var(--teal);background:var(--surface);border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:.15s}
@@ -378,7 +377,7 @@
      ============================================================ */
   .fase1-badge-tag{
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .08em;
     color: var(--teal);
@@ -411,14 +410,13 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.04);
   }
   .fase1-kpi-card.disabled{
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--surface),
-      var(--surface) 8px,
-      var(--surface-2) 8px,
-      var(--surface-2) 16px
-    );
-    opacity: 0.85;
+    background: var(--surface-2);
+    border-style: dashed;
+    border-color: var(--line);
+  }
+  .fase1-kpi-card.disabled:hover{
+    transform: none;
+    box-shadow: none;
   }
   .fase1-kpi-label{
     font-size: 11.5px;
@@ -441,7 +439,7 @@
     font-size: 18px;
   }
   .fase1-kpi-sub{
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--muted);
     display: flex;
     align-items: center;
@@ -505,13 +503,7 @@
     transition: width .6s cubic-bezier(.16,1,.3,1);
   }
   .fase1-prog-fill.striped{
-    background: repeating-linear-gradient(
-      45deg,
-      rgba(148, 163, 184, 0.25),
-      rgba(148, 163, 184, 0.25) 6px,
-      rgba(148, 163, 184, 0.1) 6px,
-      rgba(148, 163, 184, 0.1) 12px
-    );
+    background: rgba(148, 163, 184, 0.22);
     width: 100% !important;
   }
 
@@ -546,7 +538,7 @@
     margin: 4px 0 2px;
   }
   .fase1-metric-note{
-    font-size: 10px;
+    font-size: 11px;
     color: var(--muted-2);
   }
 
@@ -564,7 +556,7 @@
     text-align: center;
   }
   .fase1-uhh-lbl{
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--muted);
   }
@@ -577,7 +569,7 @@
   }
   .fase1-uhh-diff{
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
   }
   .fase1-diff-plus{color:#10B981}
@@ -783,7 +775,7 @@
           <!-- Card 3: Detail Sektor -->
           <div class="bkpm-summary-card" id="bkpmDetailSektorCard">
             <div class="bkpm-card-head">
-              <div class="bkpm-card-icon" style="background:#e0e7ff;color:#4f46e5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
+              <div class="bkpm-card-icon" style="background:#e0f2fe;color:#075985"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
               <h3 class="bkpm-card-h3">Detail Sektor</h3>
             </div>
             <div class="bkpm-kv-list">
@@ -1026,7 +1018,7 @@
           <!-- Card 2: Filter Aktif -->
           <div class="bkpm-summary-card">
             <div class="bkpm-card-head">
-              <div class="bkpm-card-icon" style="background:#e0e7ff;color:#4f46e5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+              <div class="bkpm-card-icon" style="background:#e0f2fe;color:#075985"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
               <h3 class="bkpm-card-h3">Filter Aktif</h3>
             </div>
             <div class="bkpm-kv-list">
@@ -1052,7 +1044,7 @@
                 <div style="width:32px;height:32px;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--teal)" id="bkpmRankDetailIcon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
                 <div style="flex:1;min-width:0">
                   <div style="font-weight:700;font-size:13px;color:var(--text)" id="bkpmRankDetailTitle">Pilih Wilayah</div>
-                  <div style="font-size:10.5px;color:var(--muted)" id="bkpmRankDetailSub">Kabupaten / Kota</div>
+                  <div style="font-size:11px;color:var(--muted)" id="bkpmRankDetailSub">Kabupaten / Kota</div>
                 </div>
               </div>
               <div class="bkpm-kv-row" style="margin-top:6px">
@@ -1294,7 +1286,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
           <h2 class="card-title">Wilayah &amp; Perairan Berbatasan</h2>
-          <button class="btn" id="btnResetMap" style="padding:4px 10px;font-size:10.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <button class="btn" id="btnResetMap" style="padding:4px 10px;font-size:11px;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             Reset View Peta
           </button>
@@ -1359,7 +1351,7 @@
         </div>
         <div class="feature-filter-group">
           <div>
-            <label for="bandaraProvSelect" style="display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Pilih Provinsi</label>
+            <label for="bandaraProvSelect" style="display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Pilih Provinsi</label>
             <select id="bandaraProvSelect" class="feature-select" aria-label="Pilih Provinsi Bandara"></select>
           </div>
           <div class="feature-counter-badge">
@@ -1387,7 +1379,7 @@
             </div>
           </div>
           <div style="font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px">
-            <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--merah-bg);color:var(--teal);text-align:center;line-height:14px;font-size:10px;font-weight:700">i</span>
+            <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--merah-bg);color:var(--teal);text-align:center;line-height:14px;font-size:11px;font-weight:700">i</span>
             <span>Klik pada titik bandara di peta untuk melihat informasi detail bandara dan akses lokasi.</span>
           </div>
         </div>
@@ -1409,7 +1401,7 @@
             <!-- Header Nama Bandara -->
             <div>
               <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
-                <span id="bdScopeBadge" class="status-pill" style="font-size:10px;padding:3px 9px;font-weight:700">Bandara Wilayah Ini</span>
+                <span id="bdScopeBadge" class="status-pill" style="font-size:11px;padding:3px 9px;font-weight:700">Bandara Wilayah Ini</span>
               </div>
               <div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.2" id="bdNama">Nama Bandara</div>
               <div style="font-size:11.5px;color:var(--muted);margin-top:3px" id="bdLokasi">Kabupaten, Provinsi</div>
@@ -1482,7 +1474,7 @@
         </div>
         <div class="feature-filter-group">
           <div>
-            <label for="jalanPeerSelect" style="display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Kelompok Pembanding (Peer)</label>
+            <label for="jalanPeerSelect" style="display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Kelompok Pembanding (Peer)</label>
             <select id="jalanPeerSelect" class="feature-select" aria-label="Pilih Kelompok Pembanding Jalan">
               <option value="provinsi">Wilayah Se-Provinsi</option>
               <option value="tetangga">Wilayah Berbatasan (Tetangga)</option>
@@ -1554,7 +1546,7 @@
 
           <div style="padding-top:12px;display:flex;flex-direction:column;gap:12px">
             <div>
-              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px">Indeks Kemantapan Jalan</div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px">Indeks Kemantapan Jalan</div>
               <div style="display:flex;align-items:baseline;gap:6px">
                 <span style="font-family:var(--mono);font-size:24px;font-weight:800;color:var(--text)" id="jalanKemantapanVal">0%</span>
                 <span style="font-size:11.5px;color:var(--muted)">(Jalan Mantap: Baik + Sedang)</span>
@@ -1562,7 +1554,7 @@
             </div>
 
             <div>
-              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px">Evaluasi Dampak Investasi</div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px">Evaluasi Dampak Investasi</div>
               <p style="font-size:12px;color:var(--muted);line-height:1.55;margin:0" id="jalanInsightDesc">
                 Analisis proporsi jalan untuk kelancaran arus barang dan penumpang.
               </p>
@@ -2006,7 +1998,7 @@
         </div>
 
         <div class="ind-kpi-card added">
-          <div class="ind-kpi-icon" style="background:#f3e8ff;color:#7e22ce"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div class="ind-kpi-icon" style="background:#fef3c7;color:#b45309"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <div>
             <div class="ind-kpi-lbl">Total Nilai Tambah</div>
             <div class="ind-kpi-val" id="indKpiAdded">Rp 0</div>
@@ -2035,7 +2027,7 @@
           <div id="indBarsContainer" style="display:flex;flex-direction:column;gap:12px;padding:10px 0"></div>
 
           <!-- Axis Scale Footer -->
-          <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);font-family:var(--mono)" id="indAxisFooter">
+          <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);font-family:var(--mono)" id="indAxisFooter">
             <span>0</span>
             <span>5</span>
             <span>10</span>
@@ -2053,8 +2045,8 @@
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
             <div class="ind-panel-icon" id="indDetailIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
             <div>
-              <h4 style="font-size:13px;font-weight:700;margin:0;color:var(--text);line-height:1.2" id="indDetailTitle">Logam, Elektronik &amp; Mesin</h4>
-              <span style="font-size:10.5px;color:var(--muted);font-family:var(--mono)" id="indDetailKode">KBLI 24–30, 32</span>
+              <h3 style="font-size:13px;font-weight:700;margin:0;color:var(--text);line-height:1.2" id="indDetailTitle">Logam, Elektronik &amp; Mesin</h3>
+              <span style="font-size:11px;color:var(--muted);font-family:var(--mono)" id="indDetailKode">KBLI 24–30, 32</span>
             </div>
           </div>
 
@@ -2067,7 +2059,7 @@
             <div class="ind-metric-row"><span class="k">Total Nilai Tambah:</span><span class="v mono" style="color:#2563eb;font-weight:700" id="indDetailVa">Rp 0 T</span></div>
           </div>
 
-          <div class="src" style="margin-top:12px;font-size:10px">
+          <div class="src" style="margin-top:12px">
             Data merupakan agregasi dari klasifikasi industri yang termasuk dalam kelompok ini.
           </div>
         </div>
@@ -2198,11 +2190,11 @@
         </div>
         <div class="feature-filter-group">
           <div>
-            <label for="daruratProvSelect" style="display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Provinsi</label>
+            <label for="daruratProvSelect" style="display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Provinsi</label>
             <select id="daruratProvSelect" class="feature-select" aria-label="Filter Provinsi Darurat"></select>
           </div>
           <div>
-            <label for="daruratCitySelect" style="display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Kabupaten/Kota</label>
+            <label for="daruratCitySelect" style="display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Kabupaten/Kota</label>
             <select id="daruratCitySelect" class="feature-select" aria-label="Filter Kab/Kota Darurat"></select>
           </div>
         </div>
@@ -2218,7 +2210,7 @@
           </div>
         </div>
         <div class="darurat-stat-card">
-          <div class="darurat-stat-icon" style="background:#e0e7ff;color:#4f46e5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="darurat-stat-icon" style="background:#e0f2fe;color:#075985"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div>
             <div class="darurat-stat-val" id="daruratStatJenis">0</div>
             <div class="darurat-stat-lbl">Jenis Bencana Tercatat</div>

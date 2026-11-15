@@ -3622,7 +3622,7 @@ function renderBandara(r) {
 
                 const m = L.marker(latLng, { icon: customIcon }).addTo(markersLayer);
                 
-                m.bindTooltip(`<b>${escapeHtml(item.nama_bandar_udara)}</b>${isItemLocal ? ' <span style="color:#0d9488;font-weight:700">(Wilayah Ini)</span>' : ''}<br><span style="font-size:10px">${escapeHtml(item.kabupaten || '')} (${item.IATA || item.ICAO || '–'})</span>`, {
+                m.bindTooltip(`<b>${escapeHtml(item.nama_bandar_udara)}</b>${isItemLocal ? ' <span style="color:#0f766e;font-weight:700">(Wilayah Ini)</span>' : ''}<br><span style="font-size:10px">${escapeHtml(item.kabupaten || '')} (${item.IATA || item.ICAO || '–'})</span>`, {
                     direction: 'top',
                     offset: [0, -10]
                 });

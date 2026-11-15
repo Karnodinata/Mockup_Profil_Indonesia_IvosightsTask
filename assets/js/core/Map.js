@@ -879,6 +879,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.updateProfileLegend = () => updateNationalSummary(getFilteredData());
 
     // Fungsi restorasi penuh tampilan profil daerah (layer, legenda, status strip, dan viewport)
+    let animateChoroplethSweep = false;
+    let choroplethSweepTimer = null;
+
     window.restoreProfileView = function() {
         if (!map) return;
         // Kembalikan layer group profil daerah ke peta jika belum ada
@@ -888,6 +891,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (markersLayer && !map.hasLayer(markersLayer)) {
             map.addLayer(markersLayer);
         }
+        // Aktifkan animasi arsiran kiri -> kanan saat kembali ke Mode Profil Daerah (tampilan peta)
+        animateChoroplethSweep = (currentView !== 'table');
         // Render ulang poligon choropleth, ringkasan metrik, dan leaderboard sidebar
         createOrUpdateMarkers();
         const filtered = getFilteredData();
@@ -1148,6 +1153,46 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }).addTo(geojsonLayerGroup);
 
+                if (animateChoroplethSweep) {
+                    animateChoroplethSweep = false;
+                    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (!reducedMotion) {
+                        const polygonItems = [];
+                        geoLayer.eachLayer((layer) => {
+                            const pathEl = layer.getElement ? layer.getElement() : layer._path;
+                            if (!pathEl || typeof layer.getBounds !== 'function') return;
+                            const centerLng = layer.getBounds().getCenter().lng;
+                            if (typeof centerLng === 'number' && !isNaN(centerLng)) {
+                                polygonItems.push({ pathEl, lng: centerLng });
+                            }
+                        });
+
+                        if (polygonItems.length > 0) {
+                            polygonItems.sort((a, b) => a.lng - b.lng);
+                            const minLng = polygonItems[0].lng;
+                            const maxLng = polygonItems[polygonItems.length - 1].lng;
+                            const spanLng = Math.max(0.001, maxLng - minLng);
+
+                            clearTimeout(choroplethSweepTimer);
+                            polygonItems.forEach((item) => {
+                                const delayMs = Math.round(((item.lng - minLng) / spanLng) * 720);
+                                item.pathEl.style.setProperty('--arsiran-delay', `${delayMs}ms`);
+                                item.pathEl.classList.add('r-polygon-sweep-in');
+                            });
+
+                            choroplethSweepTimer = setTimeout(() => {
+                                polygonItems.forEach((item) => {
+                                    item.pathEl.classList.remove('r-polygon-sweep-in');
+                                    item.pathEl.style.removeProperty('--arsiran-delay');
+                                });
+                                choroplethSweepTimer = null;
+                            }, 1150);
+                        }
+                    }
+                } else {
+                    clearTimeout(choroplethSweepTimer);
+                }
+
                 // (Kamera navigasi dikendalikan terisolasi oleh event listener filter dropdown)
                 return;
             }
@@ -1327,6 +1372,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let savedMapCenter = null;
     let savedMapZoom = null;
+    let mapHideTimer = null;
 
     function setViewMode(mode) {
         currentView = mode;
@@ -1336,6 +1382,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const potLeg = document.getElementById('potensiMapLegend');
         const potStrip = document.getElementById('potensiContextStrip');
+
+        if (mapHideTimer) {
+            clearTimeout(mapHideTimer);
+            mapHideTimer = null;
+        }
 
         if (mode === 'map') {
             btnViewMap?.classList.add('active');
@@ -1378,25 +1429,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
             btnViewTable?.classList.add('active');
             btnViewMap?.classList.remove('active');
-            if (mapEl) mapEl.style.display = 'none';
-            if (mapLegend) mapLegend.style.display = 'none';
-            if (mapContextStrip) mapContextStrip.style.display = 'none';
-            if (potLeg) potLeg.style.display = 'none';
-            if (potStrip) potStrip.style.display = 'none';
-            if (leafletControls) leafletControls.style.display = 'none';
 
             if (isPotensi) {
                 tableViewWrap?.classList.remove('active');
-                potensiTableViewWrap?.classList.add('active');
                 if (window.PotensiCtrl && typeof window.PotensiCtrl.renderTable === 'function') {
                     window.PotensiCtrl.renderSidebar();
                     window.PotensiCtrl.renderTable();
                 }
+                potensiTableViewWrap?.classList.add('active');
             } else {
                 potensiTableViewWrap?.classList.remove('active');
-                tableViewWrap?.classList.add('active');
                 renderTable();
+                tableViewWrap?.classList.add('active');
             }
+
+            // Tunda penyembunyian layer peta sampai transisi fade/slide tabel selesai agar tidak terjadi flash kosong
+            mapHideTimer = setTimeout(() => {
+                if (currentView !== 'table') return;
+                if (mapEl) mapEl.style.display = 'none';
+                if (mapLegend) mapLegend.style.display = 'none';
+                if (mapContextStrip) mapContextStrip.style.display = 'none';
+                if (potLeg) potLeg.style.display = 'none';
+                if (potStrip) potStrip.style.display = 'none';
+                if (leafletControls) leafletControls.style.display = 'none';
+                mapHideTimer = null;
+            }, 380);
         }
     }
     window.setViewMode = setViewMode;
@@ -1766,14 +1823,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
     const sidebarEdgeToggle = document.getElementById('sidebarEdgeToggle');
     const sidebarElement = document.querySelector('.sidebar');
+    let sidebarResizeTimer = null;
 
     function toggleSidebar() {
         if (!sidebarElement) return;
-        sidebarElement.classList.toggle('collapsed');
-        // Redraw Leaflet canvas after CSS transition (320ms) so map is 100% full width
-        setTimeout(() => {
+        const isCollapsed = sidebarElement.classList.toggle('collapsed');
+        const expanded = String(!isCollapsed);
+        sidebarToggleBtn?.setAttribute('aria-expanded', expanded);
+        sidebarEdgeToggle?.setAttribute('aria-expanded', expanded);
+        // Redraw Leaflet canvas after CSS transition (440ms open / 360ms close)
+        if (sidebarResizeTimer) clearTimeout(sidebarResizeTimer);
+        sidebarResizeTimer = setTimeout(() => {
             map.invalidateSize();
-        }, 320);
+        }, isCollapsed ? 380 : 460);
     }
 
     sidebarToggleBtn?.addEventListener('click', toggleSidebar);

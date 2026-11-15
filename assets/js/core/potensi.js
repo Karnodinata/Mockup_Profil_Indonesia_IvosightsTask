@@ -401,7 +401,26 @@
             }
         }
 
+        triggerModeTransition(mode) {
+            const body = document.body;
+            if (!body) return;
+            clearTimeout(this._modeAnimTimer);
+            body.classList.remove('mode-transitioning', 'mode-anim-potensi', 'mode-anim-profil');
+            // Force reflow so rapid back-and-forth mode switches replay animations cleanly
+            void body.offsetWidth;
+            body.classList.add('mode-transitioning', mode === 'potensi' ? 'mode-anim-potensi' : 'mode-anim-profil');
+            this._modeAnimTimer = setTimeout(() => {
+                body.classList.remove('mode-transitioning', 'mode-anim-potensi', 'mode-anim-profil');
+                this._modeAnimTimer = null;
+            }, 540);
+        }
+
         setMode(mode) {
+            const isChangingMode = this.active !== (mode === 'potensi');
+            if (isChangingMode) {
+                this.triggerModeTransition(mode);
+            }
+
             // Tutup sidebar kanan secara otomatis saat beralih mode (Opsi 1: Auto-Close & Reset Total)
             this.closeDetailPanel();
             if (typeof window.closeProfilePanel === 'function') {
@@ -455,6 +474,7 @@
                         if (this.map) this.map.flyTo([-2.5, 118], 5, { duration: 1.0 });
                     }
 
+                    this._animatePinDropOnNextRender = true;
                     this.renderMapLayers();
                     this.updateContextStrip();
                     this.updateLegend();
@@ -960,6 +980,58 @@
         }
 
         renderMapLayers() {
+            this._renderMapLayersCore();
+            if (this._animatePinDropOnNextRender) {
+                this._animatePinDropOnNextRender = false;
+                this.applyRandomPinDropAnimation();
+            }
+        }
+
+        applyRandomPinDropAnimation() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const markerEls = [];
+            [this.layers.clusters, this.layers.poiMarkers, this.layers.checkpoints].forEach((group) => {
+                if (!group || typeof group.eachLayer !== 'function') return;
+                group.eachLayer((layer) => {
+                    const el = typeof layer.getElement === 'function' ? layer.getElement() : null;
+                    if (el && el.firstElementChild) {
+                        markerEls.push(el);
+                    }
+                });
+            });
+
+            if (markerEls.length === 0) return;
+
+            // Fisher-Yates shuffle agar urutan muncul POI selalu acak setiap kali pindah mode
+            for (let i = markerEls.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [markerEls[i], markerEls[j]] = [markerEls[j], markerEls[i]];
+            }
+
+            const stepMs = markerEls.length <= 1 ? 0 : Math.min(75, Math.max(22, Math.round(520 / markerEls.length)));
+            let maxDelay = 0;
+
+            clearTimeout(this._pinDropCleanupTimer);
+            markerEls.forEach((el, idx) => {
+                const delay = idx * stepMs;
+                if (delay > maxDelay) maxDelay = delay;
+                el.classList.remove('potensi-pin-drop');
+                el.style.setProperty('--pin-drop-delay', `${delay}ms`);
+                void el.offsetWidth;
+                el.classList.add('potensi-pin-drop');
+            });
+
+            this._pinDropCleanupTimer = setTimeout(() => {
+                markerEls.forEach((el) => {
+                    el.classList.remove('potensi-pin-drop');
+                    el.style.removeProperty('--pin-drop-delay');
+                });
+                this._pinDropCleanupTimer = null;
+            }, maxDelay + 520);
+        }
+
+        _renderMapLayersCore() {
             if (!this.active || !this.map) return;
             this.clearLayersFromMap();
 
