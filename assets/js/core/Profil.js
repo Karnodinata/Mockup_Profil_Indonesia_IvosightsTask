@@ -1402,24 +1402,66 @@ function renderPemerintahan(r) {
         `).join('');
     }
 
-    // APBD Tree
+    // APBD Tree (Data Riil BPS Kab/Kota Dalam Angka 2026)
     const revTree = document.getElementById('revTree');
     if (revTree) {
-        const pdrbTotal = r.pdrb_total || 1000000;
-        revTree.innerHTML = `
-            <div class="tree-row lvl1">
-                <div class="t-name"><b>1.</b> Pendapatan Daerah (Estimasi APBD)</div>
-                <div class="t-amt">Rp${fmt(Math.round(pdrbTotal / 1000))} M</div>
-            </div>
-            <div class="tree-row lvl2">
-                <div class="t-name"><b>1.1</b> Pendapatan Asli Daerah (PAD)</div>
-                <div class="t-amt">Rp${fmt(Math.round((r.sek_g_dagang || pdrbTotal * 0.25) / 1000))} M</div>
-            </div>
-            <div class="tree-row lvl2">
-                <div class="t-name"><b>1.2</b> Dana Transfer Pemerintah Pusat</div>
-                <div class="t-amt">Rp${fmt(Math.round(pdrbTotal * 0.65 / 1000))} M</div>
-            </div>
-        `;
+        const fmtApbd = (val) => {
+            if (val == null || isNaN(val)) return '–';
+            const abs = Math.abs(val);
+            if (abs >= 1e12) return `Rp${(val / 1e12).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} T`;
+            if (abs >= 1e9) return `Rp${(val / 1e9).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} M`;
+            if (abs >= 1e6) return `Rp${(val / 1e6).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Jt`;
+            return `Rp${Math.round(val).toLocaleString('id-ID')}`;
+        };
+        const hasApbd = r.apbd_pendapatan != null || r.apbd_pad != null || r.apbd_transfer != null || r.apbd_belanja_total != null;
+        if (!hasApbd) {
+            revTree.innerHTML = `
+                <div class="tree-row lvl1">
+                    <div class="t-name" style="color:var(--muted)">Data APBD tidak tersedia pada tingkat wilayah ini (BPS Kab/Kota Dalam Angka 2026).</div>
+                    <div class="t-amt">–</div>
+                </div>
+            `;
+        } else {
+            let rows = `
+                <div class="tree-row lvl1">
+                    <div class="t-name"><b>1.</b> Pendapatan Daerah</div>
+                    <div class="t-amt">${fmtApbd(r.apbd_pendapatan)}</div>
+                </div>
+                <div class="tree-row lvl2">
+                    <div class="t-name"><b>1.1</b> Pendapatan Asli Daerah (PAD)</div>
+                    <div class="t-amt">${fmtApbd(r.apbd_pad)}</div>
+                </div>
+                <div class="tree-row lvl2">
+                    <div class="t-name"><b>1.2</b> Pendapatan Transfer</div>
+                    <div class="t-amt">${fmtApbd(r.apbd_transfer)}</div>
+                </div>
+                <div class="tree-row lvl2">
+                    <div class="t-name"><b>1.3</b> Lain-lain Pendapatan yang Sah</div>
+                    <div class="t-amt">${fmtApbd(r.apbd_lain_sah)}</div>
+                </div>
+            `;
+            if (r.apbd_belanja_total != null) {
+                rows += `
+                    <div class="tree-row lvl1" style="margin-top:8px">
+                        <div class="t-name"><b>2.</b> Total Belanja Daerah</div>
+                        <div class="t-amt">${fmtApbd(r.apbd_belanja_total)}</div>
+                    </div>
+                    <div class="tree-row lvl2">
+                        <div class="t-name"><b>2.1</b> Belanja Operasi</div>
+                        <div class="t-amt">${fmtApbd(r.apbd_belanja_operasi)}</div>
+                    </div>
+                    <div class="tree-row lvl2">
+                        <div class="t-name"><b>2.2</b> Belanja Modal</div>
+                        <div class="t-amt">${fmtApbd(r.apbd_belanja_modal)}</div>
+                    </div>
+                    <div class="tree-row lvl2">
+                        <div class="t-name"><b>2.3</b> Belanja Transfer</div>
+                        <div class="t-amt">${fmtApbd(r.apbd_belanja_transfer)}</div>
+                    </div>
+                `;
+            }
+            revTree.innerHTML = rows;
+        }
     }
 }
 
@@ -3550,6 +3592,7 @@ function renderBandara(r) {
 
                 setTimeout(() => {
                     if (miniMapInstance) miniMapInstance.invalidateSize();
+                    if (bMap) bMap.invalidateSize();
                 }, 100);
             } catch (err) {
                 console.warn('MiniMap render error:', err);
@@ -6792,16 +6835,18 @@ function renderPdrbSektor(r) {
         btnDownload.addEventListener('click', () => {
             const curKab = kabSelect.value;
             const sectors = (rawData.data[currentProv] || {})[curKab] || [];
-            let csv = "Sektor,PDRB 2024 (Miliar Rp),PDRB 2025 (Miliar Rp),Pertumbuhan (%)\n";
+            const total2025 = sectors.reduce((a, c) => a + (c.tahun_2025 || 0), 0);
+            let csv = "Sektor,PDRB 2025 (Miliar Rp),Kontribusi (%)\n";
             sectors.forEach(s => {
-                csv += `"${s.sektor}",${s.tahun_2024},${s.tahun_2025},${s.pertumbuhan}
-`;
+                const v = s.tahun_2025 || 0;
+                const pct = total2025 > 0 ? ((v / total2025) * 100).toFixed(2) : '0.00';
+                csv += `"${s.sektor}",${v},${pct}\n`;
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `pdrb-${curKab.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2024-2025.csv`;
+            a.download = `pdrb-${curKab.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2025.csv`;
             a.click();
             URL.revokeObjectURL(url);
         });
@@ -6822,130 +6867,76 @@ function renderPdrbSektor(r) {
         const allSectors = (rawData.data[currentProv] || {})[curKab] || [];
 
         if (chartSubtitle) {
-            chartSubtitle.textContent = `Nilai PDRB ADHB menurut Lapangan Usaha (${curKab}, 2024 vs 2025)`;
+            chartSubtitle.textContent = `Nilai PDRB ADHB menurut 17 Lapangan Usaha (${curKab}, Tahun 2025 · Miliar Rp)`;
         }
 
         if (allSectors.length === 0) return;
 
-        // Group into Top 9 + Lainnya (8 sektor)
-        const top9 = allSectors.slice(0, 9);
-        const others = allSectors.slice(9);
-        const sumOther2024 = others.reduce((acc, c) => acc + c.tahun_2024, 0);
-        const sumOther2025 = others.reduce((acc, c) => acc + c.tahun_2025, 0);
-        const otherGrowth = sumOther2024 > 0 ? ((sumOther2025 - sumOther2024) / sumOther2024 * 100) : 0;
+        // Tampilkan seluruh 17 sektor lapangan usaha (Slide 3 PDF)
+        const displayItems = [...allSectors].sort((a, b) => (b.tahun_2025 || 0) - (a.tahun_2025 || 0));
+        const totalPdrb = displayItems.reduce((acc, c) => acc + (c.tahun_2025 || 0), 0);
+        const top1 = displayItems[0];
+        const top3Sum = displayItems.slice(0, 3).reduce((acc, c) => acc + (c.tahun_2025 || 0), 0);
+        const top3Pct = totalPdrb > 0 ? (top3Sum / totalPdrb) * 100 : 0;
 
-        const displayItems = [
-            ...top9,
-            {
-                sektor: "Lainnya (8 sektor)",
-                tahun_2024: Math.round(sumOther2024),
-                tahun_2025: Math.round(sumOther2025),
-                pertumbuhan: Math.round(otherGrowth * 100) / 100
-            }
-        ];
+        if (topSektorEl && top1) {
+            const pct1 = totalPdrb > 0 ? ((top1.tahun_2025 / totalPdrb) * 100).toFixed(1) : '0.0';
+            topSektorEl.textContent = `${top1.sektor} (${pct1}%)`;
+        }
+        if (avgGrowthEl) {
+            avgGrowthEl.textContent = `Rp${Math.round(totalPdrb).toLocaleString('id-ID')} M`;
+        }
+        if (lowSektorEl) {
+            lowSektorEl.textContent = `${top3Pct.toFixed(1)}% dari total`;
+        }
 
-        // Summary KPIs
-        const sortedByGrowth = [...allSectors].sort((a,b) => b.pertumbuhan - a.pertumbuhan);
-        const topG = sortedByGrowth[0];
-        const lowG = sortedByGrowth[sortedByGrowth.length - 1];
-        const avgG = allSectors.reduce((a,c) => a + c.pertumbuhan, 0) / allSectors.length;
-
-        if (topSektorEl) topSektorEl.textContent = `${topG.sektor} (+${topG.pertumbuhan.toFixed(2)}%)`;
-        if (avgGrowthEl) avgGrowthEl.textContent = `${avgG >= 0 ? '+' : ''}${avgG.toFixed(2)}%`;
-        if (lowSektorEl) lowSektorEl.textContent = `${lowG.sektor} (${lowG.pertumbuhan.toFixed(2)}%)`;
-
-        // Render SVG Paired Bars
+        // Render Horizontal Bar Chart untuk seluruh 17 sektor agar terbaca rapi tanpa tumpang tindih
+        const rowH = 26;
+        const padL = 250;
+        const padR = 115;
+        const padT = 18;
+        const padB = 24;
         const svgW = 880;
-        const svgH = 380;
-        const padL = 60;
-        const padR = 25;
-        const padT = 45;
-        const padB = 75;
+        const svgH = padT + displayItems.length * rowH + padB;
         const chartW = svgW - padL - padR;
-        const chartH = svgH - padT - padB;
 
-        const maxVal = Math.max(...displayItems.map(i => Math.max(i.tahun_2024, i.tahun_2025)));
-        const yMax = Math.ceil((maxVal * 1.25) / 1000) * 1000;
+        svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+        svg.style.height = `${svgH}px`;
 
-        function scaleY(val) {
-            return padT + chartH - (val / yMax) * chartH;
+        const maxVal = Math.max(1, ...displayItems.map(i => i.tahun_2025 || 0));
+
+        let svgHtml = `<g id="pdrbPlotArea">`;
+
+        // Vertical gridlines
+        for (let g = 0; g <= 4; g++) {
+            const gx = padL + (chartW / 4) * g;
+            svgHtml += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${svgH - padB}" stroke="#f1f5f9" stroke-width="1"/>`;
         }
-
-        const groupCount = displayItems.length;
-        const groupW = chartW / groupCount;
-        const barW = Math.max(8, Math.min(22, (groupW - 24) / 2));
-
-        let svgHtml = `
-            <g id="pdrbPlotArea">
-                <!-- Y-Axis Grid Lines & Labels -->
-                <g font-family="var(--mono)" font-size="9.5" fill="#94a3b8" text-anchor="end">
-        `;
-
-        for (let i = 0; i <= 5; i++) {
-            const v = (yMax / 5) * i;
-            const py = scaleY(v);
-            svgHtml += `
-                <line x1="${padL}" y1="${py}" x2="${padL + chartW}" y2="${py}" stroke="${i === 0 ? '#cbd5e1' : '#f1f5f9'}" stroke-width="${i === 0 ? '1.2' : '1'}"/>
-                <text x="${padL - 8}" y="${py + 3.5}">${Math.round(v).toLocaleString('id-ID')}</text>
-            `;
-        }
-
-        svgHtml += `
-            </g>
-            <!-- Groups of paired bars -->
-            <g id="pdrbBars">
-        `;
 
         displayItems.forEach((item, idx) => {
-            const groupX = padL + idx * groupW;
-            const centerX = groupX + groupW / 2;
-            const x2024 = centerX - barW - 2;
-            const x2025 = centerX + 2;
+            const val = item.tahun_2025 || 0;
+            const pct = totalPdrb > 0 ? (val / totalPdrb) * 100 : 0;
+            const py = padT + idx * rowH;
+            const barW = Math.max(2, (val / maxVal) * chartW);
+            const barColor = idx === 0 ? '#0f766e' : (idx < 3 ? '#0d9488' : '#3b82f6');
 
-            const y2024 = scaleY(item.tahun_2024);
-            const h2024 = Math.max(2, (padT + chartH) - y2024);
-
-            const y2025 = scaleY(item.tahun_2025);
-            const h2025 = Math.max(2, (padT + chartH) - y2025);
-
-            const topY = Math.min(y2024, y2025);
-            const growthPos = item.pertumbuhan >= 0;
-            const badgeFill = growthPos ? '#dcfce7' : '#fee2e2';
-            const badgeText = growthPos ? '#15803d' : '#b91c1c';
-            const growthLabel = `${growthPos ? '+' : ''}${item.pertumbuhan.toFixed(2)}%`;
-
-            // Truncate name for X axis
             let shortLabel = item.sektor;
-            if (shortLabel.length > 16) {
-                shortLabel = shortLabel.substring(0, 15) + '…';
-            }
+            if (shortLabel.length > 36) shortLabel = shortLabel.substring(0, 35) + '…';
 
             svgHtml += `
                 <g class="pdrb-group" data-idx="${idx}" style="cursor:pointer">
-                    <!-- Growth Badge on top -->
-                    <rect x="${centerX - 24}" y="${topY - 24}" width="48" height="17" rx="3.5" fill="${badgeFill}"/>
-                    <text x="${centerX}" y="${topY - 12}" text-anchor="middle" font-family="var(--mono)" font-size="9" font-weight="700" fill="${badgeText}">
-                        ${growthLabel}
-                    </text>
-
-                    <!-- Bar 2024 (Light Blue) -->
-                    <rect x="${x2024}" y="${y2024}" width="${barW}" height="${h2024}" rx="2" fill="#93c5fd" opacity="0.9"/>
-                    <!-- Bar 2025 (Dark Blue) -->
-                    <rect x="${x2025}" y="${y2025}" width="${barW}" height="${h2025}" rx="2" fill="#1d4ed8"/>
-
-                    <!-- X-Axis Sector Label (slanted or 2 lines) -->
-                    <text x="${centerX}" y="${padT + chartH + 18}" text-anchor="middle" font-family="var(--font)" font-size="9" font-weight="600" fill="#475569">
+                    <text x="${padL - 10}" y="${py + 16}" text-anchor="end" font-family="var(--font)" font-size="11" font-weight="${idx < 3 ? '700' : '500'}" fill="#334155">
                         ${escapeHtml(shortLabel)}
+                    </text>
+                    <rect x="${padL}" y="${py + 4}" width="${barW}" height="16" rx="3" fill="${barColor}" opacity="0.92"/>
+                    <text x="${padL + barW + 8}" y="${py + 16}" text-anchor="start" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="#1e293b">
+                        ${val.toLocaleString('id-ID', { maximumFractionDigits: 1 })} M (${pct.toFixed(1)}%)
                     </text>
                 </g>
             `;
         });
 
-        svgHtml += `
-                </g>
-            </g>
-        `;
-
+        svgHtml += `</g>`;
         svg.innerHTML = svgHtml;
 
         // Tooltip events
@@ -6956,11 +6947,12 @@ function renderPdrbSektor(r) {
 
             grp.addEventListener('mouseenter', (e) => {
                 if (tooltip) {
+                    const val = item.tahun_2025 || 0;
+                    const pct = totalPdrb > 0 ? (val / totalPdrb) * 100 : 0;
                     tooltip.innerHTML = `
                         <div class="tt-title">${escapeHtml(item.sektor)}</div>
-                        <div class="tt-row"><span class="tt-k">Tahun 2024</span><span class="tt-v mono">${item.tahun_2024.toLocaleString('id-ID')} Miliar</span></div>
-                        <div class="tt-row"><span class="tt-k">Tahun 2025</span><span class="tt-v mono" style="color:#1d4ed8;font-weight:700">${item.tahun_2025.toLocaleString('id-ID')} Miliar</span></div>
-                        <div class="tt-row"><span class="tt-k">Pertumbuhan</span><span class="tt-v mono" style="color:${item.pertumbuhan >= 0 ? '#15803d' : '#b91c1c'};font-weight:800">${item.pertumbuhan >= 0 ? '+' : ''}${item.pertumbuhan.toFixed(2)}%</span></div>
+                        <div class="tt-row"><span class="tt-k">PDRB ADHB 2025</span><span class="tt-v mono" style="color:#0f766e;font-weight:700">Rp${val.toLocaleString('id-ID', { maximumFractionDigits: 2 })} Miliar</span></div>
+                        <div class="tt-row"><span class="tt-k">Kontribusi</span><span class="tt-v mono" style="font-weight:700">${pct.toFixed(2)}%</span></div>
                     `;
                     tooltip.style.display = 'block';
                     positionTooltip(e);
@@ -7053,14 +7045,23 @@ function renderEkosistemUsaha(r) {
         const hTop = Math.round(svgH * 0.60);
         const hBottom = svgH - hTop;
 
-        const boxes = [
-            { ...cats[0], x: 0, y: 0, w: wLeft - pad, h: svgH }, // Restoran
-            { ...cats[1], x: wLeft, y: 0, w: wMid - pad, h: hTop - pad }, // Minimarket
-            { ...cats[3], x: wLeft, y: hTop, w: wMid - pad, h: hBottom }, // Hotel
-            { ...cats[2], x: wLeft + wMid, y: 0, w: wRight, h: hTop - pad }, // Industri
-            { ...cats[4], x: wLeft + wMid, y: hTop, w: Math.round(wRight * 0.42), h: hBottom }, // Koperasi
-            { ...cats[5], x: wLeft + wMid + Math.round(wRight * 0.42) + pad, y: hTop, w: Math.round(wRight * 0.30), h: hBottom }, // Pasar
-            { ...cats[6], x: wLeft + wMid + Math.round(wRight * 0.42) + pad + Math.round(wRight * 0.30) + pad, y: hTop, w: wRight - (Math.round(wRight * 0.42) + Math.round(wRight * 0.30) + pad * 2), h: hBottom } // Bank
+        const boxes = cats.length >= 8 ? [
+            { ...cats[0], x: 0, y: 0, w: wLeft - pad, h: svgH },
+            { ...cats[1], x: wLeft, y: 0, w: wMid - pad, h: hTop - pad },
+            { ...cats[3], x: wLeft, y: hTop, w: Math.round((wMid - pad) * 0.5) - 2, h: hBottom },
+            { ...cats[7], x: wLeft + Math.round((wMid - pad) * 0.5) + 2, y: hTop, w: (wMid - pad) - Math.round((wMid - pad) * 0.5) - 2, h: hBottom },
+            { ...cats[2], x: wLeft + wMid, y: 0, w: wRight, h: hTop - pad },
+            { ...cats[4], x: wLeft + wMid, y: hTop, w: Math.round(wRight * 0.36), h: hBottom },
+            { ...cats[5], x: wLeft + wMid + Math.round(wRight * 0.36) + pad, y: hTop, w: Math.round(wRight * 0.32), h: hBottom },
+            { ...cats[6], x: wLeft + wMid + Math.round(wRight * 0.36) + pad + Math.round(wRight * 0.32) + pad, y: hTop, w: wRight - (Math.round(wRight * 0.36) + Math.round(wRight * 0.32) + pad * 2), h: hBottom }
+        ] : [
+            { ...cats[0], x: 0, y: 0, w: wLeft - pad, h: svgH },
+            { ...cats[1], x: wLeft, y: 0, w: wMid - pad, h: hTop - pad },
+            { ...cats[3], x: wLeft, y: hTop, w: wMid - pad, h: hBottom },
+            { ...cats[2], x: wLeft + wMid, y: 0, w: wRight, h: hTop - pad },
+            { ...cats[4], x: wLeft + wMid, y: hTop, w: Math.round(wRight * 0.42), h: hBottom },
+            { ...cats[5], x: wLeft + wMid + Math.round(wRight * 0.42) + pad, y: hTop, w: Math.round(wRight * 0.30), h: hBottom },
+            { ...cats[6], x: wLeft + wMid + Math.round(wRight * 0.42) + pad + Math.round(wRight * 0.30) + pad, y: hTop, w: wRight - (Math.round(wRight * 0.42) + Math.round(wRight * 0.30) + pad * 2), h: hBottom }
         ];
 
         let svgHtml = '';

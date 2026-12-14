@@ -5,6 +5,9 @@ __pycache__/
 # Raw data folder (ignored so large Excel/CSV/PDF raw files are never pushed to Git)
 data-mentah/
 data-mentah/xlsx/
+assets/xlsx/
+assets/pdf/
+assets/csv/
 
 # Temporary & duplicate files
 *copy*

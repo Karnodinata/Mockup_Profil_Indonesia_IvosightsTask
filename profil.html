@@ -1310,8 +1310,7 @@
     <section class="card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <div>
-          <div class="fase1-badge-tag">WIDGET 8 &amp; 15 · INFRASTRUKTUR &amp; PERMUKIMAN</div>
-          <h2 class="card-title" style="margin:4px 0 0">Indikator Akses Layanan Dasar Permukiman</h2>
+          <h2 class="card-title" style="margin:0">Indikator Akses Layanan Dasar Permukiman</h2>
           <p class="card-desc" style="margin:2px 0 0">Cakupan rumah tangga terhadap sanitasi layak, air minum layak, listrik, dan jaringan telekomunikasi/internet.</p>
         </div>
         <span class="total-chip" id="layananStatusChip">BPS RI &amp; PODES 2024</span>
@@ -1364,18 +1363,20 @@
         </div>
       </div>
 
-      <div class="feature-split-layout">
+      <div class="feature-split-layout bandara-split-layout">
         <!-- Peta Interaktif Persebaran Bandara -->
-        <div style="position:relative">
-          <div id="bandaraMap" class="feature-map-canvas"></div>
-          <div class="feature-map-legend">
-            <div class="feature-legend-item">
-              <span class="legend-dot" style="background:#2563eb"></span>
-              <span id="legendBandaraCount">Bandara (0)</span>
-            </div>
-            <div class="feature-legend-item">
-              <span class="legend-dot" style="background:#0d9488"></span>
-              <span>Kluster Bandara</span>
+        <div class="bandara-map-col">
+          <div class="bandara-map-stage">
+            <div id="bandaraMap" class="feature-map-canvas"></div>
+            <div class="feature-map-legend">
+              <div class="feature-legend-item">
+                <span class="legend-dot" style="background:#2563eb"></span>
+                <span id="legendBandaraCount">Bandara (0)</span>
+              </div>
+              <div class="feature-legend-item">
+                <span class="legend-dot" style="background:#0d9488"></span>
+                <span>Kluster Bandara</span>
+              </div>
             </div>
           </div>
           <div style="font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px">
@@ -1592,7 +1593,7 @@
 
       <div class="card">
         <h2 class="card-title">Struktur APBD</h2>
-        <p class="card-desc">Tahun Anggaran 2024 (Rincian Ringkasan APBD).</p>
+        <p class="card-desc">Realisasi / Ringkasan APBD (BPS Kabupaten/Kota Dalam Angka 2026).</p>
         <div class="tree" id="revTree"></div>
         <div class="src" id="srcApbd"></div>
       </div>
@@ -1640,8 +1641,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           <div>
-            <div class="fase1-badge-tag">WIDGET 5.0 · ANALISIS MULTI-DIMENSI</div>
-            <h2 class="card-title" style="margin:4px 0 0">Dimensi Penyusun Indeks Pembangunan Manusia (IPM)</h2>
+            <h2 class="card-title" style="margin:0">Dimensi Penyusun Indeks Pembangunan Manusia (IPM)</h2>
             <p class="card-desc" style="margin:2px 0 0">4 indikator penyusun IPM (Metodologi Baru BPS / UNDP: Kesehatan, Pendidikan, Standar Hidup Layak).</p>
           </div>
           <span class="total-chip" id="radarIpmBadge">IPM: —</span>
@@ -1659,8 +1659,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           <div>
-            <div class="fase1-badge-tag">WIDGET 7.0 · KOMPARASI KESEHATAN</div>
-            <h2 class="card-title" style="margin:4px 0 0">Benchmark Umur Harapan Hidup (UHH) saat Lahir</h2>
+            <h2 class="card-title" style="margin:0">Benchmark Umur Harapan Hidup (UHH) saat Lahir</h2>
             <p class="card-desc" style="margin:2px 0 0">Posisi capaian usia harapan hidup daerah terhadap kabupaten tetangga, provinsi, &amp; nasional.</p>
           </div>
           <span class="total-chip" id="uhhBenchmarkChip">BPS 2024</span>
@@ -1818,8 +1817,8 @@
     <section class="card" style="margin-bottom:14px" id="section-pdrb-sektor">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:12px">
         <div>
-          <h2 class="card-title" style="font-size:18px;margin-bottom:2px">Perkembangan PDRB ADHB menurut Lapangan Usaha</h2>
-          <p class="card-desc" style="margin-bottom:0">Membandingkan nilai PDRB ADHB setiap sektor antara tahun 2024 dan 2025 · Satuan: Miliar Rupiah</p>
+          <h2 class="card-title" style="font-size:18px;margin-bottom:2px">PDRB ADHB menurut Lapangan Usaha</h2>
+          <p class="card-desc" style="margin-bottom:0">Menampilkan seluruh 17 sektor lapangan usaha tahun 2025 (BPS Kab/Kota Dalam Angka 2026) · Satuan: Miliar Rupiah</p>
         </div>
         <div style="font-size:11px;color:var(--muted);font-family:var(--mono)" id="pdrbUpdatedBadge">
           Data diperbarui: Rilis Resmi BPS 2025
@@ -1850,9 +1849,9 @@
         <div class="pdrb-kpi-card top-growth">
           <div class="pdrb-kpi-icon">↗</div>
           <div>
-            <div class="pdrb-kpi-lbl">Pertumbuhan Tertinggi</div>
+            <div class="pdrb-kpi-lbl">Sektor Terbesar (2025)</div>
             <div class="pdrb-kpi-val" id="pdrbTopSektor">–</div>
-            <div class="pdrb-kpi-sub">(dari tahun 2024 ke 2025)</div>
+            <div class="pdrb-kpi-sub">Penyumbang PDRB ADHB tertinggi</div>
           </div>
         </div>
 
@@ -1860,9 +1859,9 @@
         <div class="pdrb-kpi-card avg-growth">
           <div class="pdrb-kpi-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
           <div>
-            <div class="pdrb-kpi-lbl">Rata-rata Pertumbuhan Sektor</div>
-            <div class="pdrb-kpi-val" id="pdrbAvgGrowth">+0,00%</div>
-            <div class="pdrb-kpi-sub">(dari tahun 2024 ke 2025)</div>
+            <div class="pdrb-kpi-lbl">Total PDRB ADHB (2025)</div>
+            <div class="pdrb-kpi-val" id="pdrbAvgGrowth">–</div>
+            <div class="pdrb-kpi-sub">Akumulasi 17 sektor lapangan usaha</div>
           </div>
         </div>
 
@@ -1870,9 +1869,9 @@
         <div class="pdrb-kpi-card low-growth">
           <div class="pdrb-kpi-icon">↘</div>
           <div>
-            <div class="pdrb-kpi-lbl">Pertumbuhan Terendah</div>
+            <div class="pdrb-kpi-lbl">Kontribusi 3 Sektor Utama</div>
             <div class="pdrb-kpi-val" id="pdrbLowSektor">–</div>
-            <div class="pdrb-kpi-sub">(dari tahun 2024 ke 2025)</div>
+            <div class="pdrb-kpi-sub">Porsi gabungan 3 sektor terbesar</div>
           </div>
         </div>
       </div>
@@ -1943,14 +1942,15 @@
           <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#fca5a5;border-radius:3px"></span> Restoran</span>
           <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#93c5fd;border-radius:3px"></span> Minimarket</span>
           <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#c4b5fd;border-radius:3px"></span> Industri</span>
-          <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#6ee7b7;border-radius:3px"></span> Hotel (tooltip: jumlah kamar)</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#6ee7b7;border-radius:3px"></span> Hotel</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#5eead4;border-radius:3px"></span> Penginapan</span>
           <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#bef264;border-radius:3px"></span> Koperasi</span>
           <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#fcd34d;border-radius:3px"></span> Pasar</span>
           <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#fbcfe8;border-radius:3px"></span> Bank</span>
         </div>
 
         <div class="src" style="margin-top:10px">
-          <b>Keterangan:</b> Luas blok = jumlah unit per kategori fasilitas. Arahkan kursor ke blok untuk melihat rincian unit dan jumlah kamar hotel.
+          <b>Keterangan:</b> Luas blok merepresentasikan jumlah unit fasilitas ekonomi per kategori berdasarkan agregasi data BPS PODES. Arahkan kursor ke blok untuk melihat rincian jumlah unit.
         </div>
       </div>
     </section>
@@ -2159,8 +2159,7 @@
     <section class="card" style="margin-top:14px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <div>
-          <div class="fase1-badge-tag">WIDGET 6.0 · GAP PENDIDIKAN GENERASIONAL</div>
-          <h2 class="card-title" style="margin:4px 0 0">Kesenjangan Harapan Lama Sekolah (HLS) vs Rata-rata Lama Sekolah (RLS)</h2>
+          <h2 class="card-title" style="margin:0">Kesenjangan Harapan Lama Sekolah (HLS) vs Rata-rata Lama Sekolah (RLS)</h2>
           <p class="card-desc" style="margin:2px 0 0">Komparasi capaian ekspektasi generasi baru (HLS) terhadap realitas akumulasi pendidikan penduduk dewasa (RLS) di 5 daerah seprovinsi.</p>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">

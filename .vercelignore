@@ -5,3 +5,6 @@ docs/
 data-mentah/
 Referensi/
 *.csv
+assets/xlsx/
+assets/pdf/
+assets/csv/

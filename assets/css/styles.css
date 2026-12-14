@@ -4095,6 +4095,36 @@ button:active,
     background: var(--surface-2);
 }
 
+/* Airport Split Layout: stretch map column to eliminate white gap below map */
+.bandara-split-layout {
+    align-items: stretch;
+}
+.bandara-map-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.bandara-map-stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 540px;
+}
+.bandara-split-layout .feature-map-canvas {
+    flex: 1;
+    height: 100%;
+    min-height: 540px;
+}
+@media (max-width: 992px) {
+    .bandara-map-stage,
+    .bandara-split-layout .feature-map-canvas {
+        flex: none;
+        height: 420px;
+        min-height: 420px;
+    }
+}
+
 /* Map Legend Overlay */
 .feature-map-legend {
     position: absolute;
